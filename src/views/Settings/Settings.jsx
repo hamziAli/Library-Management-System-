@@ -257,6 +257,43 @@ export function Settings({ openHelp }) {
               />
             </div>
           ))}
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--space-4)',
+              padding: 'var(--space-3)',
+              borderRadius: 'var(--radius-md)',
+              border: '1px solid var(--color-border)',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>Voice Assistant language</div>
+              <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
+                Preferred language for spoken commands and audio replies
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <Button
+                size="sm"
+                variant={(s.voiceLanguage || 'en') === 'en' ? 'primary' : 'secondary'}
+                onClick={() => update({ voiceLanguage: 'en' })}
+              >
+                English
+              </Button>
+              <Button
+                size="sm"
+                lang="ur"
+                variant={s.voiceLanguage === 'ur' ? 'primary' : 'secondary'}
+                onClick={() => update({ voiceLanguage: 'ur' })}
+              >
+                اردو (Urdu)
+              </Button>
+            </div>
+          </div>
         </Card>
       )}
 

@@ -29,6 +29,41 @@
   padding: var(--space-4);
 }
 
+.book-cover.has-photo,
+.book-cover.has-art {
+  background-color: var(--color-surface-2);
+  padding: 0;
+}
+
+.book-cover.has-photo::after,
+.book-cover.has-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 6px 0 8px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.book-cover-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.book-cover-sm .book-cover-overlay {
+  padding: var(--space-1) var(--space-2);
+}
+
+.book-cover-lg .book-cover-overlay {
+  padding: var(--space-4);
+}
+
 .book-cover-img {
   width: 100%;
   height: 100%;

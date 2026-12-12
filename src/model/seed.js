@@ -1,5 +1,6 @@
 import { addDays, subDays } from 'date-fns';
 import { toISODate } from './schema';
+import { CURATED_COVERS } from '../config/curatedCovers';
 
 function makeValidISBN13(prefix12) {
   let sum = 0;
@@ -570,7 +571,7 @@ export function createSeedData(today = new Date()) {
     const { copiesCount, ...rest } = b;
     books.push({
       ...rest,
-      coverImage: null,
+      coverImage: CURATED_COVERS[rest.id] || null,
       createdAt: toISODate(subDays(today, 90)),
       updatedAt: toISODate(subDays(today, 10)),
       deletedAt: null,
@@ -615,7 +616,7 @@ export function createSeedData(today = new Date()) {
       shelf: `${SHELF_PREFIX[cat]}-${shelfNum}`,
       floor: cat === 'fiction' || cat === 'computing' || cat === 'business' ? 1 : 2,
       description: `${title} by ${author} — reference volume in the ${cat} collection.`,
-      coverImage: null,
+      coverImage: `/covers/art/${cat}-${(idx % 3) + 1}.svg`,
       createdAt: toISODate(subDays(today, 120)),
       updatedAt: toISODate(subDays(today, 20)),
       deletedAt: null,

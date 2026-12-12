@@ -17,6 +17,8 @@ export const DEFAULT_SETTINGS = {
   tipsShown: [],
   nameDisplay: 'first_last', // 'first_last' | 'last_first'
   catalogueView: 'grid', // 'grid' | 'list'
+  voiceLanguage: 'en', // 'en' | 'ur'
+  voiceSpeakReplies: true,
 };
 
 export function toISODate(date = new Date()) {

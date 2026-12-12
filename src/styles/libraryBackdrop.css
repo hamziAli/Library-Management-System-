@@ -1,0 +1,62 @@
+/* Full Virtual Library Atmospheric Backdrop */
+.virtual-library-bg {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.virtual-library-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 50% at 75% 15%, rgba(244, 198, 122, 0.24), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 20% 85%, rgba(184, 107, 59, 0.14), transparent 65%),
+    linear-gradient(180deg, #EDE6D3 0%, #F5F1E5 55%, #E7DEC7 100%);
+}
+
+[data-theme="dark"] .virtual-library-backdrop {
+  background:
+    radial-gradient(ellipse 60% 45% at 75% 18%, rgba(224, 152, 104, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 22% 85%, rgba(141, 169, 123, 0.08), transparent 65%),
+    linear-gradient(180deg, #111310 0%, #171A15 60%, #11130F 100%);
+}
+
+[data-contrast="high"] .virtual-library-backdrop {
+  display: none;
+}
+
+.virtual-library-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Warm frosted glass effect on cards over the virtual library scene */
+.virtual-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .virtual-glass-card {
+  background: rgba(30, 33, 28, 0.92);
+}
+
+/* Brass reading lamp glow above virtual bookcases */
+.virtual-shelf-lamp {
+  position: relative;
+}
+
+.virtual-shelf-lamp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 110px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 196, 114, 0.28), transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}

@@ -1,0 +1,159 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{LibraByte: An HCI-Driven Frontend Design and Analysis of a Library Management System\\
+{\large CS372 -- Human Computer Interaction \& UI Graphics | Submission Date: 14 Dec. 2026}}
+
+\author{
+\IEEEauthorblockN{[Student Name 1], [Student Name 2], [Student Name 3], [Student Name 4]}
+\IEEEauthorblockA{Department of Computer Science\\
+[University Name] --- Roll Nos: [Roll 1], [Roll 2], [Roll 3], [Roll 4]\\
+Instructor: [Instructor Name] \\
+Repository: \url{https://github.com/hamziAli/Library-Management-System-.git}}
+}
+
+\maketitle
+
+\begin{abstract}
+Manual and legacy library circulation workflows frequently suffer from slow counter processing, low visibility of book status, preventable human errors, and a lack of student self-service. This paper presents the Human-Computer Interaction (HCI) analysis, visual design system, frontend implementation, and usability evaluation framework of \textbf{LibraByte}, a responsive Library Management System built for CS372. Rather than focusing on backend complexity, the application demonstrates practical HCI principles---including Shneiderman's Eight Golden Rules, Norman's Design Principles, Nielsen's Ten Heuristics, Dix's usability principles, Fitts' Law, Gestalt grouping, Keystroke-Level Modeling (KLM), and WCAG 2.1 AA accessibility---across 13 interactive views and 6 global overlays. Built with React 18, Vite, and a client-side Model-View-Controller (MVC) architecture, LibraByte supports dual novice-wizard and expert-scanner workflows, reversible Undo actions, and an integrated Usability Study Mode for empirical testing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Human-Computer Interaction, Library Management System, Usability Engineering, Keystroke-Level Model, Accessibility, Frontend Design
+\end{IEEEkeywords}
+
+\section{Introduction}
+\subsection{Project Overview}
+University and departmental libraries handle high transaction volumes between class transitions. While physical bookshelves use clear spatial organization, legacy circulation software often impedes staff with dense tables, cryptic error codes, and memory-heavy interactions. \textbf{LibraByte} is a frontend-first web application engineered to make circulation, catalogue discovery, and member self-service clear, fast, and error-tolerant.
+
+\subsection{Problem Statement}
+Observed library counter workflows reveal five core issues: (1) slow issue and return processing when staff consult separate records; (2) poor visibility of whether books are on the shelf, on loan, overdue, or held; (3) manual calculation errors in due dates and fines alongside unprevented duplicate ISBNs; (4) no self-service portal for students to verify shelf locations or renew loans; and (5) steep learning curves caused by recall-driven legacy UIs lacking Undo support.
+
+\subsection{Objectives}
+\begin{itemize}
+    \item \textbf{O1 (Learnability):} First-time staff issue a book unassisted in $\le 45\text{ s}$ with $\ge 90\%$ success.
+    \item \textbf{O2 (Efficiency):} Expert staff issue via keyboard and barcode scanner in $\le 10\text{ s}$.
+    \item \textbf{O3 (Findability):} Students confirm availability and shelf location in $\le 20\text{ s}$ ($\ge 95\%$ success).
+    \item \textbf{O4 (Error Control):} Maintain $\le 0.5$ errors/task with full Undo recovery.
+    \item \textbf{O5 (Satisfaction):} Achieve a System Usability Scale (SUS) score $\ge 80$.
+\end{itemize}
+
+\section{Problem Analysis}
+Under peak counter queues, human slips (wrong copy or borrower) and mistakes (issuing to blocked members or forgetting to collect overdue fines) increase significantly. Conventional interfaces compound this stress by hiding borrowing rules until after form submission and offering no backward recovery.
+
+\textbf{Proposed Solution:} LibraByte addresses these issues through two tailored workspaces backed by a local MVC model persisted in browser \texttt{localStorage}: (1) a \textbf{Librarian Workspace} featuring a status-driven Dashboard, Smart Search Catalogue, 3-step Issue Wizard with an expert scanner fast path, Batch Return with a fine-collection forcing function, and Member Management; and (2) a mobile-first \textbf{Member Portal} (``My Library'') with due-date progress bars, one-tap renewals, and queue-transparent reservations.
+
+\section{User Analysis}
+\subsection{Target Users and Personas}
+Three user groups were analyzed across activities, attitudes, aptitudes, motivations, and skills:
+\begin{enumerate}
+    \item \textbf{Ayesha Siddiqui (Primary Persona -- Circulation Librarian, 41):} Uses a desktop PC and USB barcode scanner during noisy queues. Needs large targets, guided steps, visible policy rules, and safe Undo.
+    \item \textbf{Hamza Raza (Secondary Persona -- Undergraduate Student, 20):} Uses a mobile phone between classes. Needs instant shelf wayfinding, due-date countdowns, and one-tap renewals.
+    \item \textbf{Bilal Ahmed (Expert Persona -- Senior Assistant):} Performs repetitive desk actions. Accommodated via \texttt{Ctrl/Cmd+K} Command Palette, single-key shortcuts (\texttt{I}, \texttt{R}, \texttt{N}), and scanner auto-advance without cluttering Ayesha's guided UI.
+\end{enumerate}
+
+\subsection{Requirements and Scenarios}
+Functional requirements cover Role Sign In (FR1), Dashboard KPIs (FR2), Smart Catalogue Search (FR3), Copy-level Details (FR4), Rule-checked Issue (FR5), Batch Return (FR6), Book CRUD (FR7), Members CRUD (FR8), My Library (FR9), Notifications (FR10), Accessibility Settings (FR11), Help Center \& Tour (FR12), Command Palette (FR13), Smart Query Parser (FR14), Global Undo (FR15), Study Mode (FR16), and Safe-Place Error Page (FR17). Non-functional requirements mandate $<100\text{ ms}$ feedback, WCAG 2.1 AA contrast, $\ge 44\text{ px}$ touch targets, and consistent vocabulary.
+
+\subsection{Task Analysis and Keystroke-Level Modeling (KLM)}
+Using standard KLM operators ($K=0.28\text{ s}$, $P=1.1\text{ s}$, $BB=0.2\text{ s}$, $H=0.4\text{ s}$, $M=1.35\text{ s}$, scanner $R=0.5\text{ s}$) for the task \textit{Issue a book}:
+\begin{itemize}
+    \item \textbf{Novice Wizard Method:} Predicted total = $\mathbf{18.67\text{ s}}$ using guided mouse pointing and autocomplete recognition.
+    \item \textbf{Expert Keyboard/Scanner Method:} Predicted total = $\mathbf{7.31\text{ s}}$ (\texttt{I} shortcut $\rightarrow$ ID/scan $\rightarrow$ barcode scan auto-advance $\rightarrow$ \texttt{Enter}).
+\end{itemize}
+
+\section{Design}
+\subsection{Navigation and Information Architecture}
+Navigation follows the Four Golden Rules: active sidebar highlighting (\texttt{aria-current="page"}), breadcrumbs, and browser tab titles answer \textit{Where am I?}; a single primary CTA answers \textit{What can I do?}; outcome-oriented labels predict destinations; and Recent Activity plus URL-synced filters preserve browser Back/Forward mental models. Global navigation stays within $7 \pm 2$ items (6 sidebar links on desktop, 4 bottom tabs on mobile $<640\text{ px}$).
+
+\subsection{Workflows, Wireframes, and Visual Design System}
+Four core workflows (Issue, Return, Find/Reserve, Add Book) were prototyped before coding. The visual system uses a warm editorial palette defined exclusively via CSS custom properties (\texttt{src/styles/tokens.css}): warm parchment background (\texttt{\#F3EFE3}), crisp white cards (\texttt{\#FFFFFF}), deep forest-olive primary actions (\texttt{\#2C3527}, 12.5:1 contrast), and terracotta accents (\texttt{\#B86B3B}). Typography pairs \textit{Fraunces} headings with \textit{Inter} UI text (\texttt{16 px} base, \texttt{tabular-nums} for aligned currency and IDs).
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.9\columnwidth}{\centering \vspace{1.2cm} \textit{[Insert Original Screenshots 1--8: Sign In, Dashboard, Catalogue Smart Search, Issue Blocked Warning, Batch Return, Add Book Live Preview, Mobile My Library, Accessibility Settings]} \vspace{1.2cm}}}
+\caption{Original working screenshots of LibraByte across desktop and mobile viewports.}
+\label{fig:screenshots}
+\end{figure}
+
+\section{Application of HCI Principles}
+\begin{table}[htbp]
+\caption{Mapping of Course HCI Principles to LibraByte Implementation}
+\label{tab:hci_map}
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\columnwidth} >{\raggedright\arraybackslash}p{0.62\columnwidth}}
+\toprule
+\textbf{HCI Principle} & \textbf{Concrete Implementation in LibraByte} \\
+\midrule
+Visibility (NH1) & Availability badges, loan progress bars, stepper, live search counts, ``All changes saved'' status. \\
+Real-World Match (NH2) & Library terms (\textit{Issue, Return, Shelf C-07}), LibraryCard metaphor, PKR currency, local dates. \\
+Error Prevention (NH5 / IM-ERR) & ISBN-10/13 checksums, duplicate ISBN detection, fine-collection forcing function, blocked-member guards. \\
+Error Recovery (SH6 / NH9) & Actionable error messages with \textit{Go to return} links; 8 s Undo toast; 30-day soft-delete restore. \\
+Recognition vs. Recall (NH6 / SH8) & Autocomplete, persistent Issue summary card, chunked IDs (\texttt{M-0042}), Command Palette. \\
+Fitts' Law (HP-FITTS) & $\ge 44\text{ px}$ targets, large Dashboard CTAs, full-row click areas, mobile thumb-zone bottom tabs. \\
+Accessibility (WCAG AA) & Color+icon+text badges, \texttt{rem} text scaling (sm--xl), Dark/High-Contrast modes, \texttt{jsx-a11y} linted. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implementation}
+LibraByte is implemented in React 18, Vite 6, \texttt{react-router-dom} v6, \texttt{lucide-react}, \texttt{recharts}, and \texttt{date-fns}, with locally bundled \texttt{@fontsource} fonts for offline reliability. The codebase enforces strict MVC separation across \texttt{src/model/} (business rules R1--R9, seed data, reducer store), \texttt{src/views/} and \texttt{src/components/} (13 screens, 20+ reusable primitives), and \texttt{src/controller/} (Smart Search parser, barcode scanner listener, shortcuts, toast controller, Study Mode logger).
+
+Automated verification on the final build passed with \textbf{0 ESLint/a11y errors}, \textbf{20/20 Vitest unit and UI integration tests passing} across \texttt{rules.test.js}, \texttt{smartQuery.test.js}, and \texttt{issue.flow.test.jsx}, and a clean \texttt{vite build}.
+
+\section{Usability Testing}
+\subsection{Testing Protocol}
+Evaluation combines a Cognitive Walkthrough, Heuristic Evaluation, and moderated Think-Aloud testing with 3--5 participants across 8 tasks (T1--T8) using LibraByte's integrated \textbf{Study Mode} (\texttt{?study=1}). Study Mode logs objective metrics (duration, clicks, keystrokes, errors, Undo count, navigation path) alongside subjective Single Ease Questions (SEQ, 1--7) and the 10-item System Usability Scale (SUS), exporting directly to CSV.
+
+\subsection{Empirical Results and Improvements}
+\begin{table}[htbp]
+\caption{Participant Usability Metrics Summary (Fill with Observed Test Data)}
+\label{tab:testing}
+\centering
+\begin{tabular}{llccc}
+\toprule
+\textbf{Task} & \textbf{Description} & \textbf{Target} & \textbf{Observed} & \textbf{SEQ} \\
+\midrule
+T1 & Demo librarian sign-in & 15 s & [\_\_ s] & [\_\_] \\
+T2 & Check availability \& shelf & 20 s & [\_\_ s] & [\_\_] \\
+T3 & Resolve blocked issue (Sara) & 60 s & [\_\_ s] & [\_\_] \\
+T4 & Batch return + fine decision & 45 s & [\_\_ s] & [\_\_] \\
+T5 & Add book with ISBN \& preview & 90 s & [\_\_ s] & [\_\_] \\
+T6 & Send overdue reminders & 40 s & [\_\_ s] & [\_\_] \\
+T7 & Increase text size & 20 s & [\_\_ s] & [\_\_] \\
+T8 & Member renew \& reserve & 45 s & [\_\_ s] & [\_\_] \\
+\midrule
+\multicolumn{2}{l}{\textbf{Mean SUS Score (Target $\ge 80$)}} & \multicolumn{3}{r}{[\_\_ / 100]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{[Insert your observed issues U1--U3, heuristic violated, UI fixes made, and Round 2 verification results from \texttt{docs/iteration-log.md} here.]}
+
+\section{Conclusion}
+LibraByte demonstrates that applying structured HCI theory produces an intuitive, error-resistant Library Management System without backend overhead. Current limitations include browser-local \texttt{localStorage} persistence, simulated notifications, absence of eye-tracking equipment, and English-only UI chrome. Future work includes REST API integration, full Urdu RTL localization, an entrance self-service kiosk mode, and PWA offline installation.
+
+\begin{thebibliography}{8}
+\bibitem{dix} A. Dix, J. Finlay, G. D. Abowd, and R. Beale, \textit{Human-Computer Interaction}, 3rd ed. Pearson Prentice Hall, 2004.
+\bibitem{norman} D. A. Norman, \textit{The Design of Everyday Things}, Revised ed. Basic Books, 2013.
+\bibitem{shneiderman} B. Shneiderman et al., \textit{Designing the User Interface}, 6th ed. Pearson, 2016.
+\bibitem{nielsen} J. Nielsen, ``10 Usability Heuristics for User Interface Design,'' Nielsen Norman Group, 1994.
+\bibitem{iso} ISO 9241-11:2018, \textit{Ergonomics of human-system interaction --- Part 11: Usability}, 2018.
+\bibitem{wcag} W3C, \textit{Web Content Accessibility Guidelines (WCAG) 2.1}, 2018.
+\bibitem{brooke} J. Brooke, ``SUS: A `quick and dirty' usability scale,'' in \textit{Usability Evaluation in Industry}, Taylor \& Francis, 1996.
+\bibitem{course} CS372 Lecture Notes, \textit{Human Computer Interaction \& UI Graphics}, 2026.
+\end{thebibliography}
+
+\section*{Turnitin Originality Report}
+\noindent Similarity Index: \textbf{[\_\_ \%]} ($\le 19\%$) \quad AI Index: \textbf{[\_\_ \%]} ($\le 19\%$) \\
+Librarian Signature \& Stamp: \underline{\hspace{4.5cm}}
+
+\end{document}

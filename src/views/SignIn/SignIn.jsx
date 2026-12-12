@@ -1,16 +1,19 @@
 // HCI: HP-EMO, NH8, NO5, NH5, NH9, DF-SUB, NO1, AFF
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, AlertTriangle, GraduationCap, Briefcase } from 'lucide-react';
+import { Eye, EyeOff, AlertTriangle, GraduationCap, Briefcase, Volume2, VolumeX, Mic } from 'lucide-react';
 import { useStore } from '../../model/store';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../../config/demo';
 import { COPY } from '../../config/microcopy';
 import { getInitials, normalizeMemberId } from '../../model/schema';
 import { useToast } from '../../controller/useToast';
+import { useAmbientSound } from '../../controller/ambientAudio';
 import { Button } from '../../components/Button/Button';
 import { TextField } from '../../components/TextField/TextField';
 import { BrandWordmark } from '../../components/BrandWordmark';
 import { Modal } from '../../components/Modal/Modal';
+import { LibraryBackdrop } from '../../components/LibraryBackdrop';
+import { VoiceAssistant } from '../../components/VoiceAssistant/VoiceAssistant';
 
 function EditorialBooksIllustration() {
   return (
@@ -131,6 +134,7 @@ export function SignIn() {
   const { state, dispatch } = useStore();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { enabled: ambientEnabled, toggleAmbience, playWelcomeChime } = useAmbientSound();
 
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [role, setRole] = useState('librarian');
@@ -140,6 +144,7 @@ export function SignIn() {
   const [capsLock, setCapsLock] = useState(false);
   const [error, setError] = useState('');
   const [forgotOpen, setForgotOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
 
   // Sign-up state (creates a real member in Store)
   const [firstName, setFirstName] = useState('');
@@ -186,6 +191,7 @@ export function SignIn() {
         return;
       }
       dispatch({ type: 'SIGN_IN', user: DEMO_ACCOUNTS.librarian });
+      playWelcomeChime();
       showToast({ title: `Welcome back, ${DEMO_ACCOUNTS.librarian.name.split(' ')[0]}`, type: 'success' });
       navigate('/dashboard');
       return;
@@ -213,6 +219,7 @@ export function SignIn() {
         programme: matchedMember.programme,
       },
     });
+    playWelcomeChime();
     showToast({ title: `Signed in as ${matchedMember.firstName}`, type: 'success' });
     navigate('/my-library');
   };
@@ -254,6 +261,7 @@ export function SignIn() {
         programme: programme || 'General Reader',
       },
     });
+    playWelcomeChime();
     showToast({ title: `Welcome to LibraByte! Your Member ID is ${newId}.`, type: 'success' });
     navigate('/my-library');
   };
@@ -261,6 +269,7 @@ export function SignIn() {
   const handleDemoLogin = (targetRole) => {
     const acct = DEMO_ACCOUNTS[targetRole];
     dispatch({ type: 'SIGN_IN', user: acct });
+    playWelcomeChime();
     showToast({
       title: `Signed in as ${acct.name.split(' ')[0]} (demo ${targetRole})`,
       type: 'success',
@@ -269,12 +278,16 @@ export function SignIn() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-bg)' }}>
+    <div className="virtual-library-bg" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <LibraryBackdrop />
+
       {/* Clean White Top Bar matching LibraByte reference */}
       <header
+        className="virtual-library-content"
         style={{
           height: 68,
-          backgroundColor: 'var(--color-surface)',
+          backgroundColor: 'rgba(255, 255, 255, 0.94)',
+          backdropFilter: 'blur(8px)',
           borderBottom: '1px solid var(--color-border)',
           padding: '0 clamp(20px, 5vw, 56px)',
           display: 'flex',
@@ -285,7 +298,26 @@ export function SignIn() {
       >
         <BrandWordmark size="lg" />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+          <Button
+            size="sm"
+            variant={voiceOpen ? 'primary' : 'ghost'}
+            icon={Mic}
+            onClick={() => setVoiceOpen((v) => !v)}
+            title="Voice Assistant in English & Urdu"
+          >
+            Voice (EN/اردو)
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={ambientEnabled ? Volume2 : VolumeX}
+            aria-pressed={ambientEnabled}
+            onClick={toggleAmbience}
+            title="Toggle soothing library ambient sound"
+          >
+            {ambientEnabled ? 'Ambience: On' : 'Ambience: Off'}
+          </Button>
           <span className="muted" style={{ fontSize: 'var(--text-sm)' }}>
             {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}
           </span>
@@ -301,8 +333,9 @@ export function SignIn() {
         </div>
       </header>
 
-      {/* Main Warm Cream Split Canvas */}
+      {/* Main Virtual Library Reading Hall Canvas */}
       <main
+        className="virtual-library-content"
         style={{
           flex: 1,
           width: '100%',
@@ -315,8 +348,19 @@ export function SignIn() {
           gap: 'clamp(32px, 6vw, 72px)',
         }}
       >
-        {/* Left Auth Form */}
-        <section style={{ width: '100%', maxWidth: 400, margin: '0 auto' }}>
+        {/* Left Auth Form inside frosted virtual card */}
+        <section
+          className="virtual-glass-card"
+          style={{
+            width: '100%',
+            maxWidth: 430,
+            margin: '0 auto',
+            padding: 'var(--space-6)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--color-border)',
+            boxShadow: 'var(--shadow-2)',
+          }}
+        >
           <h1
             style={{
               fontFamily: 'var(--font-ui)',
@@ -543,6 +587,7 @@ export function SignIn() {
           <code>src/config/demo.js</code>.
         </p>
       </Modal>
+      <VoiceAssistant open={voiceOpen} onClose={() => setVoiceOpen(false)} />
     </div>
   );
 }

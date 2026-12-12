@@ -152,6 +152,7 @@ export const HELP_ARTICLES = [
 export const ROUTE_HELP_MAP = {
   '/dashboard': 'issue-book',
   '/catalogue': 'search-tips',
+  '/shelves': 'search-tips',
   '/books/new': 'add-edit-book',
   '/books': 'search-tips',
   '/circulation/issue': 'issue-book',

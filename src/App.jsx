@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { StoreProvider, useStore } from './model/store';
 import { ToastProvider } from './controller/useToast';
 import { StudyProvider } from './controller/studyLogger';
+import { AmbientSoundProvider } from './controller/ambientAudio';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './layout/AppShell';
 import { SignIn } from './views/SignIn/SignIn';
@@ -19,6 +20,7 @@ import { Settings } from './views/Settings/Settings';
 import { Help } from './views/Help/Help';
 import { NotFound } from './views/NotFound/NotFound';
 import { DevComponents } from './views/DevComponents/DevComponents';
+import { VirtualShelves } from './views/VirtualShelves/VirtualShelves';
 
 function ProtectedShell({ title, roles, render }) {
   const { state } = useStore();
@@ -50,6 +52,10 @@ export function AppRoutes() {
       <Route
         path="/catalogue"
         element={<ProtectedShell title="Catalogue" render={({ openHelp }) => <Catalogue openHelp={openHelp} />} />}
+      />
+      <Route
+        path="/shelves"
+        element={<ProtectedShell title="Virtual Shelves" render={({ openHelp }) => <VirtualShelves openHelp={openHelp} />} />}
       />
       <Route
         path="/books/new"
@@ -113,9 +119,11 @@ export default function App() {
       <BrowserRouter>
         <StoreProvider>
           <ToastProvider>
-            <StudyProvider>
-              <AppRoutes />
-            </StudyProvider>
+            <AmbientSoundProvider>
+              <StudyProvider>
+                <AppRoutes />
+              </StudyProvider>
+            </AmbientSoundProvider>
           </ToastProvider>
         </StoreProvider>
       </BrowserRouter>

@@ -1,0 +1,52 @@
+.voice-panel {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  z-index: 98;
+  width: min(390px, calc(100vw - 32px));
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-primary-600);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 639px) {
+  .voice-panel {
+    bottom: 74px;
+    right: var(--space-4);
+    left: var(--space-4);
+    width: auto;
+  }
+}
+
+@keyframes voicePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 107, 59, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(184, 107, 59, 0); }
+}
+
+.voice-mic-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: var(--color-primary-600);
+  color: var(--color-on-primary);
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.voice-mic-btn:hover {
+  background: var(--color-primary-700);
+  transform: scale(1.04);
+}
+
+.voice-mic-btn.is-listening {
+  background: var(--color-accent-600);
+  animation: voicePulse 1.4s infinite;
+}

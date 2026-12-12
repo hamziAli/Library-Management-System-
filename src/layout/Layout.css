@@ -4,6 +4,12 @@
   background-color: var(--color-bg);
 }
 
+.app-shell > aside,
+.app-shell > .main-column {
+  position: relative;
+  z-index: 1;
+}
+
 .sidebar {
   width: var(--sidebar-width);
   flex-shrink: 0;
@@ -246,7 +252,7 @@
   }
   .bottom-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     bottom: 0;
     left: 0;

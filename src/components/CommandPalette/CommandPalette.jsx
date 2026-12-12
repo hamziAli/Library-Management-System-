@@ -11,6 +11,7 @@ import {
   Settings,
   HelpCircle,
   Zap,
+  Library,
 } from 'lucide-react';
 import { useStore } from '../../model/store';
 import { buildMaps, getBookAvailability } from '../../model/selectors';
@@ -90,6 +91,7 @@ export function CommandPalette({ open, onClose }) {
           { id: 'act-add-book', title: 'Add a new book', shortcut: 'N', icon: Plus, to: '/books/new' },
           { id: 'act-dash', title: 'Go to Dashboard', shortcut: 'G D', icon: LayoutDashboard, to: '/dashboard' },
           { id: 'act-cat', title: 'Browse Catalogue', shortcut: 'G C', icon: BookOpen, to: '/catalogue' },
+          { id: 'act-shelves', title: 'Explore 3D Virtual Shelves', icon: Library, to: '/shelves' },
           { id: 'act-mem', title: 'View Members', shortcut: 'G M', icon: Users, to: '/members' },
           { id: 'act-set', title: 'Settings & Accessibility', icon: Settings, to: '/settings' },
           { id: 'act-help', title: 'Help Center', shortcut: '?', icon: HelpCircle, to: '/help' },
@@ -97,6 +99,7 @@ export function CommandPalette({ open, onClose }) {
       : [
           { id: 'act-my', title: 'Go to My Library', icon: LayoutDashboard, to: '/my-library' },
           { id: 'act-cat', title: 'Search Catalogue', shortcut: '/', icon: BookOpen, to: '/catalogue' },
+          { id: 'act-shelves', title: 'Explore 3D Virtual Shelves', icon: Library, to: '/shelves' },
           { id: 'act-set', title: 'Settings & Accessibility', icon: Settings, to: '/settings' },
           { id: 'act-help', title: 'Help Center', shortcut: '?', icon: HelpCircle, to: '/help' },
         ];

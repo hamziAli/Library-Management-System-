@@ -17,6 +17,10 @@ import {
   PanelLeftOpen,
   AlertTriangle,
   Home,
+  Library,
+  Volume2,
+  VolumeX,
+  Mic,
 } from 'lucide-react';
 import { useStore } from '../model/store';
 import { BRAND } from '../config/brand';
@@ -26,6 +30,9 @@ import { COPY } from '../config/microcopy';
 import { useGlobalShortcuts } from '../controller/shortcuts';
 import { IconButton, Button } from '../components/Button/Button';
 import { BrandWordmark } from '../components/BrandWordmark';
+import { LibraryBackdrop } from '../components/LibraryBackdrop';
+import { VoiceAssistant } from '../components/VoiceAssistant/VoiceAssistant';
+import { useAmbientSound } from '../controller/ambientAudio';
 import { CommandPalette } from '../components/CommandPalette/CommandPalette';
 import { HelpDrawer } from '../components/HelpDrawer/HelpDrawer';
 import { NotificationPanel } from '../components/NotificationPanel/NotificationPanel';
@@ -39,6 +46,7 @@ import './Layout.css';
 const LIBRARIAN_WORK_NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/catalogue', label: 'Catalogue', icon: BookOpen },
+  { to: '/shelves', label: 'Virtual Shelves', icon: Library },
   { to: '/circulation/issue', label: 'Circulation', icon: ArrowLeftRight, matchPrefix: '/circulation' },
   { to: '/members', label: 'Members', icon: Users },
 ];
@@ -51,6 +59,7 @@ const SUPPORT_NAV = [
 const MEMBER_TOP_NAV = [
   { to: '/my-library', label: 'My Library', icon: Home },
   { to: '/catalogue', label: 'Catalogue', icon: BookOpen },
+  { to: '/shelves', label: 'Shelves', icon: Library },
   { to: '/help', label: 'Help', icon: HelpCircle },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -61,6 +70,7 @@ export function AppShell({ children, pageTitle }) {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { logEvent } = useStudy();
+  const { enabled: ambientEnabled, toggleAmbience } = useAmbientSound();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -68,6 +78,7 @@ export function AppShell({ children, pageTitle }) {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
 
   const isLibrarian = state.auth?.role === 'librarian';
   const collapsed = state.settings.sidebarCollapsed;
@@ -129,7 +140,8 @@ export function AppShell({ children, pageTitle }) {
   ).length;
 
   return (
-    <div className="app-shell">
+    <div className="app-shell virtual-library-bg">
+      <LibraryBackdrop />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -315,6 +327,19 @@ export function AppShell({ children, pageTitle }) {
                 Ctrl K
               </kbd>
             </button>
+
+            <IconButton
+              icon={Mic}
+              label="Voice Assistant (English / اردو)"
+              variant={voiceOpen ? 'primary' : 'ghost'}
+              onClick={() => setVoiceOpen((v) => !v)}
+            />
+
+            <IconButton
+              icon={ambientEnabled ? Volume2 : VolumeX}
+              label={ambientEnabled ? 'Mute soothing library ambience' : 'Play soothing library ambience'}
+              onClick={toggleAmbience}
+            />
 
             <div style={{ position: 'relative' }}>
               <IconButton
@@ -530,6 +555,7 @@ export function AppShell({ children, pageTitle }) {
       <NotificationPanel open={notifOpen} onClose={() => setNotifOpen(false)} />
       <OnboardingTour open={tourOpen} onClose={() => setTourOpen(false)} />
       <StudyPanel />
+      <VoiceAssistant open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <ToastContainer />
 
       <Modal

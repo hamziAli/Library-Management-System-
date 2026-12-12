@@ -9,6 +9,7 @@ import {
   MapPin,
   X,
   SlidersHorizontal,
+  Library,
 } from 'lucide-react';
 import { useStore } from '../../model/store';
 import { buildMaps, getBookAvailability } from '../../model/selectors';
@@ -440,6 +441,28 @@ export function Catalogue({ openHelp }) {
             }}
           >
             <List size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Open 3D Virtual Shelves"
+            title="Open 3D Virtual Shelves"
+            onClick={() => navigate('/shelves')}
+            style={{
+              minHeight: 44,
+              padding: '0 12px',
+              border: 'none',
+              borderLeft: '1px solid var(--color-border)',
+              background: 'transparent',
+              color: 'var(--color-text)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 'var(--text-xs)',
+              fontWeight: 600,
+            }}
+          >
+            <Library size={16} aria-hidden="true" />
+            <span>3D Shelves</span>
           </button>
         </div>
       </div>

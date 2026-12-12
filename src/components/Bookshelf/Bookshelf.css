@@ -1,0 +1,228 @@
+.bookshelf-stage {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+  clip-path: inset(0);
+}
+
+.bookshelf-stage.can-overflow {
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.bookshelf-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.bookshelf-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  width: 0;
+  list-style: none;
+  perspective: 1600px;
+  perspective-origin: 0 50%;
+}
+
+.bookshelf-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+.bookshelf-pan,
+.bookshelf-3d,
+.bookshelf-pull,
+.bookshelf-tilt,
+.bookshelf-turn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.bookshelf-pan {
+  inset: 0;
+}
+
+.bookshelf-3d {
+  inset: 0;
+  pointer-events: none;
+}
+
+.bookshelf-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.bookshelf-hit:focus-visible {
+  box-shadow: none;
+}
+
+.bookshelf-item:has(.bookshelf-hit:focus-visible) .bookshelf-spine,
+.bookshelf-item:has(.bookshelf-hit:focus-visible) .bookshelf-cover {
+  outline: 2.5px solid var(--color-accent-600);
+  outline-offset: 2px;
+}
+
+.bookshelf-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  padding: 12px 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bookshelf-spine-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28),
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(0, 0, 0, 0.22)
+  );
+}
+
+.bookshelf-spine-band-top,
+.bookshelf-spine-band-bottom {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.bookshelf-spine-band-top { top: 8px; }
+.bookshelf-spine-band-bottom { bottom: 8px; }
+
+.bookshelf-spine-author {
+  position: relative;
+  max-height: 30%;
+  min-height: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.78;
+  writing-mode: vertical-rl;
+}
+
+.bookshelf-spine-title {
+  position: relative;
+  margin-top: 10px;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  writing-mode: vertical-rl;
+}
+
+.bookshelf-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 2px 4px 4px 2px;
+  padding: 18px;
+  text-align: left;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bookshelf-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookshelf-cover-hinge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(255, 255, 255, 0.1) 3%,
+    rgba(0, 0, 0, 0.12) 5%,
+    rgba(0, 0, 0, 0) 9%
+  );
+}
+
+.bookshelf-shadow {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  display: block;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+}
+
+.bookshelf-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #000000;
+}
+
+/* Physical wooden shelf plank underneath */
+.virtual-shelf-case {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  overflow: hidden;
+}
+
+.virtual-shelf-plank {
+  height: 18px;
+  margin: -18px calc(-1 * var(--space-5)) 0;
+  background: linear-gradient(180deg, #b88b5a 0%, #9b6f42 45%, #75512d 100%);
+  border-top: 2px solid #d4ab7c;
+  box-shadow: 0 8px 16px rgba(34, 38, 31, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+[data-theme="dark"] .virtual-shelf-plank {
+  background: linear-gradient(180deg, #6e5033 0%, #523a24 50%, #3a2818 100%);
+  border-top-color: #8b6845;
+}
