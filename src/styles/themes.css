@@ -1,0 +1,80 @@
+/* Theme, contrast, text-size, density & motion modifiers */
+[data-theme="dark"] {
+  --color-bg: #151714;
+  --color-surface: #1E211C;
+  --color-surface-2: #272B24;
+  --color-border: #33382F;
+  --color-border-strong: #73796B;
+  --color-text: #F0EFEA;
+  --color-text-muted: #B2B5AA;
+  --color-text-subtle: #9FA397;
+  --color-primary-600: #8DA97B;
+  --color-primary-700: #A5BE94;
+  --color-primary-100: #253020;
+  --color-primary-50: #1D2519;
+  --color-on-primary: #141911;
+  --color-accent-600: #E09868;
+  --color-accent-500: #E6A97E;
+  --color-success-600: #4ADE80;
+  --color-success-50: #0B2917;
+  --color-warning-600: #FBBF24;
+  --color-warning-50: #2D2008;
+  --color-danger-600: #F87171;
+  --color-danger-700: #FCA5A5;
+  --color-danger-50: #331414;
+  --color-on-danger: #1A0808;
+  --color-info-600: #38BDF8;
+  --color-info-50: #0D2736;
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px #E09868;
+}
+
+[data-contrast="high"] {
+  --color-text-muted: var(--color-text);
+  --color-text-subtle: var(--color-text);
+  --color-border: var(--color-text);
+  --color-border-strong: var(--color-text);
+  --color-primary-600: #1A2116;
+  --color-primary-700: #0F140D;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --color-primary-600: #B4CCA4;
+  --color-primary-700: #CFE0C3;
+}
+
+[data-text-size="sm"] { --font-scale: 0.875; }
+[data-text-size="md"] { --font-scale: 1; }
+[data-text-size="lg"] { --font-scale: 1.125; }
+[data-text-size="xl"] { --font-scale: 1.25; }
+
+[data-density="compact"] {
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-panel: 0ms;
+  }
+}
+
+[data-reduce-motion="true"] {
+  --duration-fast: 0ms;
+  --duration-normal: 0ms;
+  --duration-panel: 0ms;
+}
+
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+[data-underline-links="true"] a {
+  text-decoration: underline !important;
+}

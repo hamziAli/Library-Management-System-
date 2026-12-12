@@ -1,0 +1,114 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.field-required {
+  color: var(--color-danger-600);
+  margin-left: 2px;
+}
+
+.field-counter {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.field-input.has-prefix {
+  padding-left: var(--space-10);
+}
+
+.field-input.has-suffix {
+  padding-right: var(--space-12);
+}
+
+.field-input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.field-input:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.field-input:focus-visible {
+  border-color: var(--color-primary-600);
+}
+
+.field-input:disabled {
+  background-color: var(--color-surface-2);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.field-input.is-error {
+  border-color: var(--color-danger-600);
+}
+
+.field-input.is-valid {
+  border-color: var(--color-success-600);
+}
+
+.field-prefix {
+  position: absolute;
+  left: var(--space-3);
+  display: inline-flex;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.field-suffix {
+  position: absolute;
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-danger-600);
+  font-weight: 500;
+}
+
+.field-valid-icon {
+  color: var(--color-success-600);
+}

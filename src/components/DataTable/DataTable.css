@@ -1,0 +1,106 @@
+.datatable-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.datatable-bulkbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary-50);
+  border-bottom: 1px solid var(--color-primary-100);
+  flex-wrap: wrap;
+}
+
+.datatable-scroll {
+  overflow-x: auto;
+}
+
+.datatable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.datatable th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.datatable th.is-numeric,
+.datatable td.is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.datatable-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.datatable tbody tr:nth-child(even) {
+  background-color: var(--color-surface-2);
+}
+
+.datatable tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.datatable tbody tr:hover {
+  background-color: var(--color-primary-50);
+}
+
+.datatable td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.datatable-cards {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .datatable-scroll {
+    display: none;
+  }
+  .datatable-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .datatable-mobile-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .datatable-mobile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+}
